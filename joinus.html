@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Join URF</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f9fafb;
+  margin: 0;
+  padding: 20px;
+}
+form {
+  background: white;
+  max-width: 800px;
+  margin: auto;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+label {
+  display: block;
+  font-weight: bold;
+  margin-top: 15px;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+textarea {
+  resize: vertical;
+}
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+button:hover {
+  background: #3730a3;
+}
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.roles label {
+  font-weight: normal;
+}
+.success-message {
+  display: none;
+  color: green;
+  font-weight: bold;
+  margin-top: 15px;
+}
+</style>
+</head>
+<body>
+
+<h2 style="text-align:center;">Join the Universal Research Forum</h2>
+<form id="urfForm">
+  <label>First Name*</label>
+  <input type="text" name="firstName" required>
+
+  <label>Last Name*</label>
+  <input type="text" name="lastName" required>
+
+  <label>Email*</label>
+  <input type="email" name="email" required>
+
+  <label>Designation*</label>
+  <input type="text" name="designation" required>
+
+  <label>Affiliation*</label>
+  <input type="text" name="affiliation" required>
+
+  <label>Academic Degree*</label>
+  <input type="text" name="academicDegree" required>
+
+  <label>Country*</label>
+  <input type="text" name="country" required>
+
+  <label>Journal*</label>
+  <select name="journal" required>
+    <option value="">Select a Journal</option>
+    <option value="ECI">Engineering Convergence & Innovation (ECI)</option>
+    <option value="URFJ-Generic">Universal Research Forum Journal</option>
+    <option value="URF-Compute">URF – Computing & Data</option>
+    <option value="URF-Engg">URF – Engineering & Technology</option>
+  </select>
+
+  <label>Type (select one or more)*</label>
+  <div class="roles">
+    <label><input type="checkbox" name="types" value="Editorial Board Member"> Editorial Board Member</label>
+    <label><input type="checkbox" name="types" value="Editor in-chief"> Editor in-chief</label>
+    <label><input type="checkbox" name="types" value="Reviewer"> Reviewer</label>
+    <label><input type="checkbox" name="types" value="Speaker/session chair"> Speaker/session chair</label>
+    <label><input type="checkbox" name="types" value="Guest editor"> Guest editor</label>
+  </div>
+
+  <label>Additional Notes</label>
+  <textarea name="notes" rows="4"></textarea>
+
+  <button type="submit">Submit Application</button>
+  <div class="success-message" id="successMessage">Thank you! Your application has been submitted.</div>
+</form>
+
+<script>
+document.getElementById("urfForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  
+  const form = e.target;
+  const data = {
+    firstName: form.firstName.value,
+    lastName: form.lastName.value,
+    email: form.email.value,
+    designation: form.designation.value,
+    affiliation: form.affiliation.value,
+    academicDegree: form.academicDegree.value,
+    country: form.country.value,
+    journal: form.journal.value,
+    types: Array.from(form.querySelectorAll('input[name="types"]:checked')).map(cb => cb.value).join(", "),
+    notes: form.notes.value
+  };
+
+  fetch("YOUR_SCRIPT_URL", {
+    method: "POST",
+    body: JSON.stringify(data),
+    headers: { "Content-Type": "application/json" }
+  })
+  .then(res => res.json())
+  .then(() => {
+    form.reset();
+    document.getElementById("successMessage").style.display = "block";
+  })
+  .catch(err => console.error(err));
+});
+</script>
+
+</body>
+</html>
